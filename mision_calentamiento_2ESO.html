@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Misión Calentamiento · 2.º ESO</title>
+<style>
+:root{--p:#2563eb;--p2:#1d4ed8;--ok:#15803d;--bad:#b91c1c;--ink:#172033;--muted:#64748b;--line:#dbe4f0;--card:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(135deg,#eef4ff,#fff8e8);color:var(--ink)}
+.app{max-width:1000px;margin:auto;padding:18px}.hero{background:linear-gradient(125deg,#1748ad,#2563eb);color:#fff;border-radius:24px;padding:28px;box-shadow:0 15px 40px #1e3a5f22}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);margin:12px 0 8px}.hero p{max-width:720px;line-height:1.5}.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:7px 12px;border-radius:999px;font-weight:800}
+.top{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}.progressbox,.score{background:#fff;border-radius:15px;padding:12px 15px;box-shadow:0 8px 25px #1e3a5f15}.progressbox{flex:1;min-width:250px}
+.labels{display:flex;justify-content:space-between;font-weight:800;font-size:.88rem}.track{height:10px;background:#e8eef7;border-radius:99px;margin-top:7px;overflow:hidden}.bar{height:100%;width:0;background:var(--p);transition:.3s}
+.panel{display:none;background:#ffffffee;border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 15px 40px #1e3a5f18}.panel.active{display:block}
+h2{margin-top:0}.lead{color:var(--muted);line-height:1.55}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:18px 0}
+.card,.item,.question{background:#fff;border:2px solid var(--line);border-radius:16px;padding:15px}.card b{display:block;margin-bottom:6px}.card span,.small{color:var(--muted);font-size:.92rem;line-height:1.4}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#eaf1ff;color:var(--p2);margin-right:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}input,select{font:inherit;border:2px solid var(--line);border-radius:12px;padding:11px;background:#fff}input{flex:1;min-width:220px}
+.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:800;cursor:pointer}.primary{background:var(--p);color:#fff}.soft{background:#eaf1ff;color:#1748ad}.btn:hover{transform:translateY(-1px)}
+.sort{display:grid;gap:10px;margin:18px 0}.sortline{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px}.moves button{border:0;background:#eaf1ff;color:#1748ad;border-radius:8px;width:34px;height:34px;font-weight:900;cursor:pointer}
+.exercise h3,.question h3{font-size:1rem;margin:0 0 8px}.exercise p{color:var(--muted);font-size:.9rem}.exercise select{width:100%}.options{display:grid;gap:8px}.option{border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+.feedback{display:none;border-radius:12px;padding:12px 14px;margin:14px 0;font-weight:700}.feedback.show{display:block}.ok{background:#e9f8ef;color:var(--ok)}.bad{background:#fff0f0;color:var(--bad)}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px}.result{text-align:center}.big{font-size:3rem;font-weight:900;color:var(--p)}.report{text-align:left;background:#f5f8fd;border:1px solid var(--line);border-radius:14px;padding:16px;line-height:1.55}
+.teacher{margin-top:18px;background:#172033;color:#fff;border-radius:18px;padding:17px}.teacher summary{font-weight:900;cursor:pointer}.teacher p{color:#dbe5f4;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.app{padding:10px}.hero,.panel{padding:18px;border-radius:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+<span class="badge">🏃 Educación Física · 2.º ESO</span>
+<h1>Misión Calentamiento</h1>
+<p>Identifica, ordena y aplica las partes de un calentamiento eficaz antes de realizar actividad física.</p>
+</header>
+
+<div class="top">
+<div class="progressbox"><div class="labels"><span id="label">Inicio</span><span id="count">0/3</span></div><div class="track"><div class="bar" id="bar"></div></div></div>
+<div class="score">⭐ <span id="score">0</span>/10</div>
+</div>
+
+<section class="panel active" id="p0">
+<h2>¿Qué vamos a aprender?</h2>
+<p class="lead">Un buen calentamiento prepara progresivamente el organismo y la atención. No busca cansarnos, sino ayudarnos a realizar la actividad principal con mayor seguridad y eficacia.</p>
+<div class="grid">
+<div class="card"><b><span class="num">1</span>Activación general</b><span>Eleva poco a poco la temperatura corporal y las pulsaciones.</span></div>
+<div class="card"><b><span class="num">2</span>Movilidad articular</b><span>Prepara las articulaciones con movimientos controlados.</span></div>
+<div class="card"><b><span class="num">3</span>Activación dinámica</b><span>Introduce ejercicios dinámicos de intensidad progresiva.</span></div>
+<div class="card"><b><span class="num">4</span>Preparación específica</b><span>Practica acciones similares a las de la actividad principal.</span></div>
+</div>
+<div class="row"><input id="name" placeholder="Nombre o alias"><button class="btn primary" onclick="start()">Comenzar →</button></div>
+<p class="small">Duración orientativa de un calentamiento escolar: 8–12 minutos, adaptándolo a la actividad, el espacio, el clima y las características personales.</p>
+</section>
+
+<section class="panel" id="p1">
+<h2>Reto 1 · Ordena las fases</h2>
+<p class="lead">Usa las flechas para colocar las fases desde el inicio hasta la preparación más específica.</p>
+<div class="sort" id="sort"></div><div id="fb1" class="feedback"></div>
+<div class="actions"><button class="btn soft" onclick="show(0)">← Volver</button><button class="btn primary" onclick="checkOrder()">Comprobar</button></div>
+</section>
+
+<section class="panel" id="p2">
+<h2>Reto 2 · Clasifica ejercicios</h2>
+<p class="lead">Selecciona la fase en la que encaja mejor cada ejercicio.</p>
+<div class="grid" id="classify"></div><div id="fb2" class="feedback"></div>
+<div class="actions"><button class="btn soft" onclick="show(1)">← Volver</button><button class="btn primary" onclick="checkClassify()">Comprobar</button></div>
+</section>
+
+<section class="panel" id="p3">
+<h2>Reto 3 · Decide como un entrenador</h2>
+<p class="lead">Responde pensando en la progresión, la seguridad y la relación con la actividad principal.</p>
+<div id="quiz"></div><div id="fb3" class="feedback"></div>
+<div class="actions"><button class="btn soft" onclick="show(2)">← Volver</button><button class="btn primary" onclick="checkQuiz()">Corregir</button></div>
+</section>
+
+<section class="panel" id="p4">
+<div class="result"><div style="font-size:5rem" id="medal">🏅</div><h2>Misión completada</h2><div class="big"><span id="final">0</span>/10</div><p class="lead" id="message"></p><div class="report" id="report"></div>
+<div class="actions"><button class="btn soft" onclick="location.reload()">Repetir</button><button class="btn primary" onclick="copyResult()">Copiar resultado</button></div></div>
+</section>
+
+<details class="teacher">
+<summary>👩‍🏫 Orientaciones para el profesorado</summary>
+<p><b>Uso:</b> evaluación inicial o formativa, individual, por parejas o proyectada. Tiempo aproximado: 10–15 minutos.</p>
+<p><b>Vinculación curricular:</b> se relaciona principalmente con la competencia específica 1 de Educación Física en la ESO: adoptar un estilo de vida activo y saludable, incorporando procesos de activación corporal, autorregulación, seguridad y prevención de lesiones antes de la práctica motriz.</p>
+<p><b>Continuación práctica:</b> pedir al alumnado que diseñe y dirija un calentamiento de 8–10 minutos para un deporte concreto, justificando cada fase.</p>
+<p><b>DUA:</b> instrucciones breves, apoyo visual, retroalimentación inmediata, navegación táctil y posibilidad de repetir.</p>
+</details>
+<footer>Aplicación educativa sin registro ni envío de datos. Funciona sin conexión.</footer>
+</div>
+
+<script>
+const phases=["Activación general","Movilidad articular","Activación dinámica","Preparación específica"];
+let order=[3,1,4,2], scores={o:0,c:0,q:0}, done={o:false,c:false,q:false};
+
+const ex=[
+["Trote suave alrededor de la pista","Ritmo cómodo durante dos minutos.",1],
+["Círculos de hombros y cadera","Movimientos lentos y controlados.",2],
+["Skipping y zancadas dinámicas","Aumentando progresivamente el ritmo.",3],
+["Pases y recepciones con balón","Antes de una sesión de balonmano.",4],
+["Juego de persecución suave","Participación continua sin máxima intensidad.",1],
+["Entradas a canasta sin oposición","Antes de una sesión de baloncesto.",4]
+];
+const qs=[
+["¿Cómo debe evolucionar la intensidad del calentamiento?",["Máxima desde el principio","De menor a mayor","Siempre igual para todos"],1],
+["Antes de jugar al bádminton, ¿qué ejercicio es más específico?",["Golpes suaves con raqueta y desplazamientos","Sentarse y estirar cinco minutos","Una carrera máxima de 100 metros"],0],
+["¿Qué actuación es más segura?",["Ignorar una molestia","Adaptar el ejercicio y avisar al docente","Competir desde el primer minuto"],1],
+["¿Para qué sirve principalmente la movilidad articular?",["Para agotar los músculos","Para preparar articulaciones y amplitudes de movimiento","Para sustituir toda la sesión"],1]
+];
+
+function start(){show(1)}
+function show(n){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById("p"+n).classList.add("active");let s=Math.min(n,3);document.getElementById("bar").style.width=(s/3*100)+"%";document.getElementById("label").textContent=n==0?"Inicio":n==4?"Resultado":"Reto "+n;document.getElementById("count").textContent=s+"/3";scrollTo({top:0,behavior:"smooth"})}
+function updateScore(){let t=scores.o+scores.c+scores.q;document.getElementById("score").textContent=t.toFixed(1).replace(".0","")}
+function renderOrder(){document.getElementById("sort").innerHTML=order.map((id,i)=>`<div class="sortline"><b>${i+1}. ${phases[id-1]}</b><div class="moves"><button onclick="move(${i},-1)">↑</button> <button onclick="move(${i},1)">↓</button></div></div>`).join("")}
+function move(i,d){let j=i+d;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];renderOrder()}
+function feedback(id,ok,text){let e=document.getElementById(id);e.className="feedback show "+(ok?"ok":"bad");e.textContent=text}
+function checkOrder(){let ok=order.join()==="1,2,3,4";scores.o=ok?3:0;done.o=true;updateScore();feedback("fb1",ok,ok?"¡Correcto! El calentamiento avanza de lo general a lo específico.":"Revisa el orden: comienza elevando la temperatura y termina con gestos específicos.");if(ok)setTimeout(()=>show(2),900)}
+function renderClassify(){document.getElementById("classify").innerHTML=ex.map((x,i)=>`<div class="item exercise"><h3>${x[0]}</h3><p>${x[1]}</p><select id="e${i}"><option value="">Selecciona una fase</option>${phases.map((p,j)=>`<option value="${j+1}">${p}</option>`).join("")}</select></div>`).join("")}
+function checkClassify(){let hits=0;ex.forEach((x,i)=>{if(+document.getElementById("e"+i).value===x[2])hits++});scores.c=Math.round((hits/ex.length*4)*10)/10;done.c=true;updateScore();let ok=hits===ex.length;feedback("fb2",ok,ok?"¡Perfecto! Has clasificado todos los ejercicios correctamente.":`Has acertado ${hits} de ${ex.length}. Recuerda distinguir entre ejercicios generales y gestos propios del deporte.`);if(ok)setTimeout(()=>show(3),900)}
+function renderQuiz(){document.getElementById("quiz").innerHTML=qs.map((q,i)=>`<div class="question"><h3>${i+1}. ${q[0]}</h3><div class="options">${q[1].map((o,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join("")}</div></div>`).join("")}
+function checkQuiz(){let hits=0;qs.forEach((q,i)=>{let r=document.querySelector(`input[name=q${i}]:checked`);if(r&&+r.value===q[2])hits++});scores.q=Math.round((hits/qs.length*3)*10)/10;done.q=true;updateScore();feedback("fb3",hits===qs.length,hits===qs.length?"¡Excelente! Tus decisiones son seguras y adecuadas.":`Has acertado ${hits} de ${qs.length}. Revisa la progresión y la adaptación del calentamiento.`);setTimeout(finish,900)}
+function finish(){let total=Math.round((scores.o+scores.c+scores.q)*10)/10;document.getElementById("final").textContent=total.toFixed(1).replace(".0","");let msg=total>=9?"Dominas la estructura del calentamiento.":total>=7?"Buen trabajo. Reconoces casi todas sus partes.":total>=5?"Has comprendido lo esencial, aunque debes repasar algunas fases.":"Conviene repasar el orden y la función de cada fase.";document.getElementById("message").textContent=msg;document.getElementById("medal").textContent=total>=9?"🏆":total>=7?"🥇":total>=5?"🥈":"💪";let name=document.getElementById("name").value||"Alumno/a";document.getElementById("report").innerHTML=`<b>${name}</b><br>Orden de fases: ${scores.o}/3<br>Clasificación de ejercicios: ${scores.c}/4<br>Decisiones seguras: ${scores.q}/3<br><b>Total: ${total}/10</b>`;show(4)}
+function copyResult(){navigator.clipboard.writeText(document.getElementById("report").innerText).then(()=>alert("Resultado copiado"))}
+renderOrder();renderClassify();renderQuiz();
+</script>
+</body></html>
